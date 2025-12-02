@@ -1,0 +1,19 @@
+<html>
+    <head>
+        <title>Simple AngularJS app</title>
+        <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    </head>
+    <body ng-app="demoApp">
+        <div ng-controller="EmployeesController">
+            <p>Search: <input type="text" ng-model="name"></input></p>
+            <ul>
+                <li ng-repeat="employee in employees | filter: name ">
+                    {{employee.name}} >> {{employee.skill}}
+                </li>
+            </ul>
+        </div>
+    </body>
+    <script src="./app/modules/demoApp.js"></script>
+    <script src="./app/services/iframeService.js"></script>
+    <script src="./app/controllers/employeesController.js"></script>
+</html>
