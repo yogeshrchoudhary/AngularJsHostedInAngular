@@ -1,6 +1,6 @@
 demoApp.controller('EmployeesController', 
-    ["$scope", "IFrameService",
-    function($scope, IFrameService) {
+    ["$scope", "XFrameMessaging",
+    function($scope, XFrameMessaging) {
 
     $scope.employees = [
         { name: 'Jon Paul Jones', skill: 'bass'},
@@ -9,21 +9,13 @@ demoApp.controller('EmployeesController',
         { name: 'Bill Ward', skill: 'drums'}
     ];
 
-    $scope.$on('iframe-message', function(event, message){
-        console.log('In AngularJS, event >> ');
-        $scope.employees.push(message.data);
+    var addAction = function(employee) { 
+        $scope.employees.push(employee);
 
-        console.log("Message >> ");
-        console.log(message);
+        // send a message back to the XFrame app
+        XFrameMessaging.sendMessage("Employee added");
+    };
 
-        // only if this app is contained in the parent
-        if (message.parent && message.source) {
-            console.log('Sending response back from AngularJS');
-            var response = {
-                status: 201,
-                message: 'Created'
-            }
-            IFrameService.sendMessage(message.parent, response, message.origin);
-        }
-    });
+    // subscribe to the 'add-employee' event
+    XFrameMessaging.registerCallback('add-employee', addAction);
 }]);

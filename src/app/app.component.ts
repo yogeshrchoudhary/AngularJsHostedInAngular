@@ -32,7 +32,13 @@ export class AppComponent {
   addEmployee(): void {
     console.log('In Angular code');
     
-    var message = { name: 'Glenn Tipton', skill: 'guitar'};
+    var message = {  
+      type: 'add-employee',
+      data: {
+        name: 'Glenn Tipton', 
+        skill: 'guitar'
+      }
+    };
 
     var iframe = document.querySelector('#legacy-app') as HTMLIFrameElement
     if(iframe && iframe.contentWindow) {
